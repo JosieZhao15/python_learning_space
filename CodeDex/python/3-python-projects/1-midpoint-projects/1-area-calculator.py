@@ -68,4 +68,3 @@ elif shape == 4:
   print(f'The area is {area}')
 elif shape == 5:
   print('Quit')
-
