@@ -17,6 +17,7 @@ What are Data Structures:
     Dictionaries store key:value pairs, making it easy to look up values by their associated key.
     It can be created using curly brackets { }, with pairs separated by commas.
 
+    # single value dictionary
     book = {
     'title': 'The Song of Achilles',
     'author': 'Madeline Miller',
@@ -24,6 +25,12 @@ What are Data Structures:
     'year': 2011
     }
     print(book['title'])            # Output: The Song of Achilles
+
+    # multi value dictionary
+    personas = {
+    "maya": ["hiking", "indie music", "iced matcha"],
+    "leo": ["sci-fi movies", "cooking"]
+    }
 
     
 3) Sets:
@@ -49,3 +56,47 @@ Create a dictionary named song with info on the tune you're playing on repeat:
 Create a set named places of some cities you want to visit.
 Print out all three to make sure it worked.
 """
+
+
+# list
+friends = [
+  'Jenny',
+  'Howie',
+  'Allen',
+  'Jack',
+  'Alice'
+]
+
+# dictionary
+song = {
+  'name': [
+    'Choosin\' Texas',
+    'Man I Need',
+    'Smells Like Teen Spirit',
+    'Billie Jean'
+    ],
+  'artist': [
+    'Ella Langley',
+    'Olivia Dean',
+    'Nirvana',
+    'Michael Jackson'
+    ],
+  'year': [
+    2026,
+    2026,
+    1991,
+    1983
+    ]
+}
+
+# set
+places = {
+  'London',
+  'Cusco',
+  'Tokyo'
+}
+
+
+print(friends)
+print(song)
+print(places)
