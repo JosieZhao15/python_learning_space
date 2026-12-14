@@ -65,7 +65,7 @@ Try to "break" the algorithm by changing the values in the input_list list and s
 
 def insertion_sort(arr):
   for i in range(1, len(arr)-1):  
-    key = arr[i]  
+    key = arr[i] # stores each iteration's index i's element value in key temporarily
     j = i - 1  
   
     while j >= 0 and arr[j] > key:
@@ -81,7 +81,6 @@ def insertion_sort(arr):
 input_list = [5, 3, 8, 4, 2, 10]
 
 output_list = insertion_sort(input_list)
-
 print(output_list)
 
 """
@@ -104,3 +103,51 @@ one by one to the end
 
 # version 2, fixed bug in version 1
 
+def insertion_sort2(arr):
+  for i in range(1, len(arr)): # removed -1 from version 1, it was len(arr)-1
+    key = arr[i]
+    j = i - 1  
+  
+    while j >= 0 and arr[j] > key:
+      arr[j + 1] = arr[j]
+      j -= 1
+       
+    arr[j + 1] = key  
+
+  return arr
+
+# Update the list below
+
+input_list2 = [5, 3, 8, 4, 2, 10]
+
+output_list2 = insertion_sort2(input_list)
+print(output_list2)
+
+"""
+explanation for version 2:
+    - removing -1 from the code len(arr)-1 would include the last index element from the list to also participate in the iteration loops
+    - keeping the -1 would not allow the last element in the list to have a chance to be compared with the rest of the list as the key
+    - which can result the largest element would be sorted in the index before the last index element. Meaning the very last index element
+      will not be the biggest value, but the one to its left will be, because the last element never had a chance to be compared with all
+      the numbers to its left, or the left left, so on
+
+below is an example input list that would break version 1's sorting logics:
+"""
+
+def insertion_sort(arr):
+  for i in range(1, len(arr)-1):  
+    key = arr[i] # stores each iteration's index i's element value in key temporarily
+    j = i - 1  
+  
+    while j >= 0 and arr[j] > key:
+      arr[j + 1] = arr[j]
+      j -= 1
+       
+    arr[j + 1] = key  
+
+  return arr
+
+input_list = [100, 3, 8, 4, 2, 10]
+
+output_list = insertion_sort(input_list)
+print(output_list)
