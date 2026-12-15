@@ -16,18 +16,42 @@ Task Instructions:
     we make a recursive call of the left half of the list
 """
 
-def binary_search(input_list, target):
+# solution 1
+# this solution only works for unsorted list
+def binary_search1(input_list, target):
     if not input_list:
-         return False
-  
+        return False
     mid = len(input_list) // 2
 
-    if input_list[mid] == target:
-         return True
-    elif target < input_list[mid]: # in python, relational operator still works with string elements
-         return binary_search(input_list[:mid-1], target)
-    elif target > input_list[mid]:
-         return binary_search(input_list[mid+1:], target)
+    for repetition in range(len(input_list)):
+        if input_list[mid] == target:
+            return True
+        elif target in input_list[:mid]:
+            return binary_search1(input_list[:mid], target)
+        elif target in input_list[mid:]:
+            return binary_search1(input_list[mid:], target)
+        else:
+            return False
+
+# solution 2
+# this solution requires sorted list
+def binary_search2(input_list, target):
+    input_list.sort() # sort the list first
+
+    left = 0
+    right = len(input_list) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+
+        if input_list[mid] == target:
+            return True
+        elif target < input_list[mid]: # in python, relational operator still works with string elements
+            right = mid - 1
+        else:
+            left = mid + 1
+    return False
+
 
 email_list = [
   'dwight.schrute@dundermifflin.com', 
@@ -45,8 +69,8 @@ email_list = [
   'buffy@sunnydale.edu'
 ]
 
-print(binary_search(email_list, 'mgoodyear@lumonindustries.com'))
-print(binary_search(email_list, 'mark.scout@lumonindustries.com'))
+print(binary_search1(email_list, 'mgoodyear@lumonindustries.com'))
+print(binary_search1(email_list, 'mark.scout@lumonindustries.com'))
 
 empty_list = []
-print(binary_search(empty_list, 'dwight@dundermifflin.com')) 
+print(binary_search1(empty_list, 'dwight@dundermifflin.com')) 
