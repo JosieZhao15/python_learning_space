@@ -74,3 +74,39 @@ Task Instructions:
     
     Lastly, add a test for each of your functions at the bottom of the code. Which function grows fastest as n increases?
 """
+
+import math
+
+example_size = 1000
+
+def o_of_one(input_n):
+  # Algorithms of O(1) run in constant time.
+  # No matter the size on n, they always do a constant amount of work
+  return 1
+
+def o_of_n(input_n):
+  # Algorithms of O(n) run in linear time. As n grows, the amount of work grows at the same rate
+  return input_n
+
+def o_of_log_n(input_n):
+  # Algorithms of O(log(n)) run in logarithmic time. As n grows, the amount of work grows by log_2 of n
+  return math.log2(input_n)
+
+# Write your two functions here 💖
+
+def o_of_n_squared(input_n):
+  return input_n ** 2
+
+def o_of_two_to_the_n(input_n):
+  return 2 ** input_n
+
+# Testing the functions
+print(f'N = {example_size}')
+print('-------------')
+print(f'Constant time: {o_of_n_squared(example_size)}')
+print(f'Linear time: {example_size}: {o_of_one(example_size)}')
+print(f'Logarithmic time: {o_of_log_n(example_size)}')
+
+# Test your two functions here 💖
+print(f'Quadratic time: {o_of_n_squared(example_size)}')
+print(f'Exponential time: {o_of_two_to_the_n(example_size)}') #grows fastest as n increases
