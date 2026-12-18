@@ -51,22 +51,26 @@ Combining Logarithmic and Linear Time:
 
 # Merge Sort code example below
 import random
-input_list = [random.randint(1, 100) for _ in range(10)]
+input_list = [random.randint(1, 100) for _ in range(5)]
 print(input_list)
 
+# Step 1 - divide the list into individual element
 def merge_sort(arr):
   if len(arr) <= 1:
     return arr
 
   mid = len(arr) // 2
-  left = merge_sort(arr[:mid])
+  left = merge_sort(arr[:mid]) # uses division again by calling merge_sort()
   right = merge_sort(arr[mid:])
 
+  # after each element broken into a list, now returns merge() function  
   return merge(left, right)
 
+# Step 2 - merge() function starts to run after merge_sort() function returns it
 def merge(left, right):
   merged = []
-  i = j = 0
+  i = 0
+  j = 0
 
   # Pick the smaller front element from left or right
   while i < len(left) and j < len(right):
