@@ -30,9 +30,48 @@ Task Instructions
     Try running your code a few times. Sometimes you’ll find 5 right away. Other times... not so lucky.
 
     Bonus: Put your search inside a loop that runs 1000 times. Each iteration of your loop should:
-
-    Shuffle the list
-    Run linear search
-    Track how many checks it takes
+        Shuffle the list
+        Run linear search
+        Track how many checks it takes
     At the end, print the average number of operations it took to find 5. You’ll get a feel for the average-case behavior!
 """
+
+
+import random
+
+my_list1 = [1, 2, 3, 4, 5 ,6 ,7, 8, 9, 10]
+random.shuffle(my_list1)
+print('\n----- Single Shuffle Algorithm -----')
+print(f'Shuffled List: {my_list1}')
+
+
+# Solution 1 - single shuffle to find target number
+def linear_search(input_list, target_number):
+    count = 0
+    for number in input_list:
+        count = count + 1
+        if number == target_number:
+            return count
+
+print(f'It took {linear_search(my_list1, 5)} number of searches')
+
+
+# Solution 2 - shuffle 1000 times, and calculate the average number of searches it took among the 1000 tries
+print('\n----- 1000 Shuffle Algorithm -----')
+my_list2 = [i for i in range(1,11)]
+print(f'Input List: {my_list2}')
+
+def linear_search_1000(input_list, target_number):
+    counts = [] # use a list to record the 1000 tries
+    for shuffles in range(1000):
+        random.shuffle(input_list)
+        count = 0
+        for number in input_list:
+            count = count + 1
+            if number == target_number:
+                counts.append(count)
+                break
+    return sum(counts) / len(counts)
+
+print(f'It took {linear_search_1000(my_list2, 5)} average number of searches among the 1000 shuffles')
+            
