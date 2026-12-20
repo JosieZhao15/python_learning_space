@@ -46,21 +46,22 @@ player5 = {
 
 players = [player1, player2, player3, player4, player5]
 
-# print all positions
+"""print all positions"""
+#solution 1:
+for player in players:
+  print(player['position'])
+#solution 2:
 positions = [player['position'] for player in players]
-print('Positions:', positions)
+print(positions)
 
-# update a player's stat
-player3['stats'].update({'yards_gained': 100, 'touchdowns': 10})
-print(player3)
 
-# calculate the average statistics
-stats = [player['stats'] for player in players]
+"""update a player's stat"""
+players[2]['stats'].update(yards_gained=100, touchdowns=100)
+print(players[2]['stats'])
 
-yards_gained = [stat['yards_gained'] for stat in stats]
-avg_yards_gained = sum(yards_gained) / len(yards_gained)
-print(avg_yards_gained)
 
-touchdowns = [stat['touchdowns'] for stat in stats]
-avg_touchdowns = sum(touchdowns) / len(touchdowns)
-print(avg_touchdowns)
+"""calculate the average statistics"""
+yards_gained = [player['stats']['yards_gained'] for player in players]
+touchdowns = [player['stats']['touchdowns'] for player in players]
+print(sum(yards_gained) / len(yards_gained))
+print(sum(touchdowns) / len(touchdowns))
