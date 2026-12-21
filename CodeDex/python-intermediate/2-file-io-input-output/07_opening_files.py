@@ -90,7 +90,8 @@ out_path = (
     / "CodeDex"
     / "python-intermediate"
     / "2-file-io-input-output"
-    / "07_opening_files_task_likedsongs.text"
+    / "coding_tasks"
+    / "07_opening_files_task_likedsongs.txt"
 )
 out_path.parent.mkdir(parents=True, exist_ok=True)
 

@@ -28,6 +28,7 @@ out_path = (
     / "CodeDex"
     / "python-intermediate"
     / "2-file-io-input-output"
+    / "coding_tasks"
     / "06_file_and_error_handeling_example.txt"
 )
 out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -44,7 +45,7 @@ with out_path.open("w", encoding="utf-8") as file:
 """
 
 # file = open('example.txt', 'w') only stores it under python_learning_space folder
-file = open('example.txt', 'w')
+file = open('CodeDex/python-intermediate/2-file-io-input-output/coding_tasks/example.txt', 'w')
 file.write('Hello, World! 🌎')
 
 
@@ -66,6 +67,7 @@ out_path = (
     / "CodeDex"
     / "python-intermediate"
     / "2-file-io-input-output"
+    / "coding_tasks"
     / "06_file_and_error_handeling_diaries.txt"
 )
 out_path.parent.mkdir(parents=True, exist_ok=True)
