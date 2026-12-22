@@ -76,6 +76,7 @@ The differences are:
     1) class instance is defined automatically, unlike OOP, it'd use an initializer inside the class
     2) def test_add() is a method inside of the class, just like a regular function method defined inside OOP class
     3) a class attribute value is passed from the later code if statement with unitest.main()
+    4) the test method defined inside the CaseTest class must starts with prefix test_
 """
 
 
