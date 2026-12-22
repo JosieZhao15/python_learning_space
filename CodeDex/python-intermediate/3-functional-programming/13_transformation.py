@@ -1,8 +1,8 @@
 """
 Transformation:
-    map()
-    filter()
-    reduce()
+    map() - passes 1 element at once to the function
+    filter() - passes 1 element at once to the function
+    reduce() - passes 2 elements at once to the function
 """ 
 
 """map() code example"""
