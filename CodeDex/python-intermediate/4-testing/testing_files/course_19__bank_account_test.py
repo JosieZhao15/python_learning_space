@@ -1,5 +1,5 @@
 import unittest
-import bank_account
+import course_19__bank_account as bank_account
 
 initial_balance = bank_account.first_deposit
 print(f'Initial Balance: {initial_balance}')

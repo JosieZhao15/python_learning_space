@@ -1,5 +1,5 @@
 import unittest
-import string_utils as string_funcs
+import course_17__string_utils as string_funcs
 
 
 class TestStringUtils(unittest.TestCase):
